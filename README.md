@@ -88,7 +88,7 @@ The endpoint sends a branded notification to the institute and an acknowledgemen
 
 ## Important verification items before launch
 
-- Phone and WhatsApp numbers still need institute confirmation.
+- [x] Public call and WhatsApp number confirmed as +254 183 974 990.
 - Facebook and TikTok URLs have been supplied; add any other official profile URLs as needed.
 - Course fees and titles are transcribed from supplied material and need management review.
 - Mission and vision use the wording supplied on the institute poster.
@@ -98,7 +98,7 @@ The endpoint sends a branded notification to the institute and an acknowledgemen
 - Configure and deploy the Vercel enquiry endpoint with Resend and Upstash environment variables.
 - [ ] Before production, finalize and approve the privacy notice; verify the legal entity, lawful basis, provider locations and transfer safeguards, retention operations, and ODPC obligations, and confirm the draft-warning banner is absent.
 - Configure the hosting provider to return `404.html` with an HTTP 404 status for missing pages.
-- Canonical URLs and absolute Open Graph image URLs need the confirmed domain before launch.
+- [ ] Before launch, complete SEO setup after confirming the live domain: add `robots.txt`, `sitemap.xml`, canonical URLs, absolute Open Graph image URLs, and structured data based only on verified institute details; verify the site in Google Search Console and submit the sitemap.
 
 ## Launch checklist summary
 
@@ -116,6 +116,7 @@ The endpoint sends a branded notification to the institute and an acknowledgemen
 - [ ] Resend sending domain and API configuration
 - [ ] Upstash production rate-limit configuration
 - [ ] Vercel deployment and website origin
+- [ ] Complete SEO setup and submit sitemap in Google Search Console
 - [ ] Update both Resend email template footers to replace the superseded phone numbers with +254 183 974 990
 
 ## Notes
