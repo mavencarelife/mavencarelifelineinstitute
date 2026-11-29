@@ -276,50 +276,71 @@ function bindFormHandlers() {
   form.noValidate = true;
   const status = form.querySelector('[data-form-status]');
   const dismissButton = status.querySelector('[data-status-dismiss]');
+  const submitButton = form.querySelector('button[type="submit"]');
   dismissButton.addEventListener('click', () => {
     status.classList.remove('visible');
   });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const name = form.querySelector('[name="name"]').value.trim();
-    const email = form.querySelector('[name="email"]').value.trim();
-    const course = form.querySelector('[name="course"]').value.trim();
-    const message = form.querySelector('[name="message"]').value.trim();
-    const preview = form.querySelector('[data-message-preview]');
-
     const invalidField = form.querySelector(':invalid');
     if (invalidField) {
-      const errorMessage = invalidField.name === 'contact-consent'
-        ? 'Please confirm consent before preparing your inquiry.'
-        : invalidField.validity.typeMismatch
-          ? 'Please enter a valid email address.'
-          : 'Please complete all required fields before preparing your inquiry.';
+      const errorMessage = invalidField.name === 'age-confirmation'
+        ? 'You must confirm that you are 18 or older to submit this form.'
+        : invalidField.name === 'contact-consent'
+          ? 'Please confirm consent before sending your inquiry.'
+          : invalidField.validity.typeMismatch
+            ? 'Please enter a valid email address.'
+            : 'Please complete all required fields before sending your inquiry.';
       setFormStatus(status, errorMessage, 'error', 'critical');
       invalidField.focus();
       return;
     }
 
-    const inquiry = [
-      `Hello ${siteConfig.instituteName}.`,
-      `My name is ${name}.`,
-      `Email: ${email}`,
-      `I would like to inquire about ${course} and the ${siteConfig.intakeLabel} intake.`,
-      message,
-      'Consent to be contacted about this inquiry: Yes.'
-    ].join('\n');
+    const payload = {
+      name: form.querySelector('[name="name"]').value.trim(),
+      email: form.querySelector('[name="email"]').value.trim(),
+      phone: form.querySelector('[name="phone"]').value.trim(),
+      course: form.querySelector('[name="course"]').value,
+      message: form.querySelector('[name="message"]').value.trim(),
+      ageConfirmed: form.querySelector('[name="age-confirmation"]').checked,
+      consent: form.querySelector('[name="contact-consent"]').checked,
+      website: form.querySelector('[name="website"]').value
+    };
 
-    preview.value = inquiry;
-    form.querySelector('[data-message-preview-wrap]').hidden = false;
-
+    status.classList.remove('visible');
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
     try {
-      if (!navigator.clipboard || !navigator.clipboard.writeText) {
-        throw new Error('Clipboard access is unavailable in this browser.');
+      const response = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        setFormStatus(status, 'The email service returned an unreadable response. Please try again later.', 'error', 'critical');
+        return;
       }
-      await navigator.clipboard.writeText(inquiry);
-      setFormStatus(status, 'Inquiry text copied. It has not been sent; email it to the address shown on this page.', 'success');
-    } catch (error) {
-      setFormStatus(status, `${error.message} Your prepared inquiry is shown below so you can select and copy it manually. Nothing has been sent.`, 'error', 'critical');
+
+      if (!response.ok || !result || typeof result.message !== 'string') {
+        const errorMessage = result && typeof result.message === 'string'
+          ? result.message
+          : 'We could not submit your enquiry. Please try again.';
+        setFormStatus(status, errorMessage, 'error', 'critical');
+        return;
+      }
+
+      form.reset();
+      setFormStatus(status, result.message, 'success');
+    } catch {
+      setFormStatus(status, 'We could not reach the email service. Check your connection and try again.', 'error', 'critical');
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Send inquiry';
     }
   });
 }

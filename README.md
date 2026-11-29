@@ -1,16 +1,20 @@
 # Maven Care Lifeline Training Institute Website
 
-This project is a responsive, multi-page static website built from the project brief and supplied visuals for Maven Care Lifeline Training Institute. The homepage and inner-page headers use an open, blended text-and-image composition, with a lightly glassed inquiry button on the homepage. It uses plain HTML, CSS, and JavaScript so it can be hosted without a build step.
+This project is a responsive, multi-page website for Maven Care Lifeline Training Institute. The pages use plain HTML, CSS, and JavaScript; the course-enquiry form is handled by a Vercel serverless function.
 
 ## Project purpose
 
-The site introduces the institution, highlights its course catalog, answers common questions, communicates the January 2027 intake, and directs learners to course information and a local inquiry message builder.
+The site introduces the institution, highlights its course catalog, answers common questions, communicates the January 2027 intake, and lets prospective students send a course enquiry.
 
 ## Project structure
 
 - The seven HTML pages remain at the project root for straightforward static hosting.
 - `css/styles.css` — Shared design system and responsive layout
 - `js/script.js` — Site configuration, course generation, mobile navigation, and inquiry behavior
+- `api/enquiries.js` — Vercel endpoint for course-enquiry submissions
+- `lib/` — Server-side validation, email templates, and rate limiting
+- `privacy.html` — Draft privacy notice; verify operational and legal details before publication
+- `.env.example` — Names of the server-side settings required for email delivery
 - `assets/images/` — Images used by the current site
 - `assets/icons/` — SVG icons used by the current site
 - `docs/Maven_Care_Website_Build_Brief.md` — Original requirements brief
@@ -33,24 +37,51 @@ Edit the `siteConfig` object at the top of `js/script.js`:
 - `socialLinks` — Facebook and TikTok are configured; add other verified profiles here
 - `tagline` — current institute tagline; update if it changes
 
-WhatsApp links currently lead to the inquiry message builder instead of opening a live chat because the WhatsApp-enabled number has not been confirmed.
+WhatsApp links currently lead to the course-enquiry form instead of opening a live chat because the WhatsApp-enabled number has not been confirmed.
 
 ## Run locally
 
-Open `index.html` directly in a browser, or serve the folder locally:
+The enquiry API requires Node.js 20 or newer and Vercel's local development server. Open the project in PowerShell and install the dependencies:
 
 ```bash
-cd "C:\Users\MavineCare\Desktop\Mavencare"
-python -m http.server 8000
+npm install
+Copy-Item .env.example .env.local
 ```
 
-Then visit:
+Set the values described below in `.env.local`, then start the site and API:
 
-- http://localhost:8000/
+```bash
+npx vercel dev
+```
 
-## Inquiry behavior
+Visit http://localhost:3000/. The regular `python -m http.server` preview can still display the static pages, but it does not run the enquiry API.
 
-The contact form is a message builder, not a submission form. It validates the fields, prepares inquiry text, and attempts to copy it to the clipboard. If clipboard access is unavailable, the prepared text remains visible for manual copying. No message is sent or stored; email the copied text to the official address shown on the Contact page. A backend or confirmed WhatsApp destination is still needed for direct submissions.
+Run the focused server-side tests with:
+
+```bash
+npm test
+```
+
+## Enquiry email setup
+
+The contact form submits to `/api/enquiries`. The endpoint validates the name, email, phone number, selected course, message, adult confirmation, and consent; rejects cross-origin requests; checks a hidden honeypot field; caps request size; escapes user input before inserting it into Resend template HTML; and limits each IP address to five submissions per 15 minutes. Production rate limiting uses Upstash Redis and fails closed if its settings are missing or unavailable.
+
+Configure these server-side environment variables in Vercel (and in `.env.local` for local testing):
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key. Keep it only in server-side environment settings. |
+| `RESEND_FROM_EMAIL` | Sender address on a domain verified with Resend, for example `Maven Care Lifeline <enquiries@example.org>`. |
+| `INQUIRY_TO_EMAIL` | Institute inbox for new enquiries. The current contact email is `mavencarelife@gmail.com`. |
+| `RESEND_INSTITUTION_TEMPLATE_ID` | Published Resend template ID for the institution enquiry notification. |
+| `RESEND_STUDENT_TEMPLATE_ID` | Published Resend template ID for the student acknowledgement. |
+| `SITE_ORIGIN` | Exact website origin, such as `https://your-project.vercel.app`; update it when the site domain changes. |
+| `UPSTASH_REDIS_REST_URL` | Upstash Redis REST URL used by the shared production rate limiter. |
+| `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis REST token. Keep it server-side. |
+| `RATE_LIMIT_HMAC_SECRET` | Random private secret used to hash IP identifiers before rate-limit storage. |
+Create a Resend API key and verify the sender's domain in Resend before expecting live email delivery. The two published template IDs above are configured in `.env.example`; their variable names must match the templates in Resend. Vercel can provide a `vercel.app` website address without a custom domain, but Resend still requires a verified sending domain for delivery to prospective students. Create an Upstash Redis database and add its REST URL and token for production. Add the values in Vercel's project environment settings for each deployment environment; do not commit `.env.local`.
+
+The endpoint sends a branded notification to the institute and an acknowledgement to the student. It reports success only after Resend accepts both messages. Live delivery cannot be verified until valid Resend credentials, a verified sender domain, and Upstash settings are configured.
 
 ## Important verification items before launch
 
@@ -61,7 +92,8 @@ The contact form is a message builder, not a submission form. It validates the f
 - The About-page overview is adapted from supplied material; review it with management if it needs further refinement.
 - Confirm the January 2027 intake details; no deadlines, application steps, or entry requirements are invented.
 - Accreditation wording, staff profiles, testimonials, and real campus imagery are intentionally omitted until approved source material is supplied.
-- A backend for direct inquiry submissions, domain, and hosting provider are still required; inquiries can be sent manually to the displayed email address.
+- Configure and deploy the Vercel enquiry endpoint with Resend and Upstash environment variables.
+- [ ] Before production, finalize and approve the privacy notice; verify the legal entity, lawful basis, provider locations and transfer safeguards, retention operations, and ODPC obligations, and confirm the draft-warning banner is absent.
 - Configure the hosting provider to return `404.html` with an HTTP 404 status for missing pages.
 - Canonical URLs and absolute Open Graph image URLs need the confirmed domain before launch.
 
@@ -78,9 +110,10 @@ The contact form is a message builder, not a submission form. It validates the f
 - [x] Facebook and TikTok profile URLs
 - [ ] Any additional social profiles, if applicable
 - [ ] Real staff/facility images and permissions
-- [ ] Inquiry form destination/backend
-- [ ] Domain and hosting details
+- [ ] Resend sending domain and API configuration
+- [ ] Upstash production rate-limit configuration
+- [ ] Vercel deployment and website origin
 
 ## Notes
 
-The website is implemented, but public launch remains dependent on the confirmations above. It intentionally avoids fabricated claims, testimonials, staff biographies, or unverified academic claims.
+The website is implemented, but public launch remains dependent on the confirmations and service configuration above. It intentionally avoids fabricated claims, testimonials, staff biographies, or unverified academic claims.

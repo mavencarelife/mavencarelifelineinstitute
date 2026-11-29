@@ -3,3 +3,8 @@ Thumbs.db
 Desktop.ini
 *.swp
 *.tmp
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example

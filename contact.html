@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Prepare an inquiry for Maven Care Lifeline Training Institute; confirmed contact details are pending." />
+    <meta name="description" content="Contact Maven Care Lifeline Training Institute and send an enquiry about one of its courses." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Contact | Maven Care Lifeline Training Institute" />
-    <meta property="og:description" content="Prepare an inquiry and find confirmed institute contact details when they are available." />
+    <meta property="og:description" content="Send a course enquiry to Maven Care Lifeline Training Institute." />
     <meta property="og:image" content="assets/images/maven-care-contact-office-display.webp" />
     <title>Contact | Maven Care Lifeline Training Institute</title>
     <link rel="icon" type="image/png" href="assets/images/mavencare%20logo.png" />
@@ -46,8 +46,8 @@
         <div class="container page-hero-inner">
           <div>
             <span class="eyebrow">Contact us</span>
-            <h1>Prepare your question for the institute</h1>
-            <p>Use the message builder to draft an inquiry about courses, fees, the <span data-intake-label>January 2027 intake</span>, or admission guidance. This site does not send the message.</p>
+            <h1>Ask us about your course</h1>
+            <p>Send a course enquiry to Maven Care Lifeline Training Institute. Our admissions team will receive your message and you will get an email acknowledgement.</p>
           </div>
         </div>
         <figure class="hero-illustration">
@@ -95,20 +95,25 @@
 
           <div class="form-card">
             <span class="eyebrow">Inquiry form</span>
-            <h2>Prepare an inquiry</h2>
-            <p class="form-note">This page does not send inquiries. Prepare and copy a message below, then email it to the address shown under Contact details.</p>
+            <h2>Send a course enquiry</h2>
+            <p class="form-note">Complete the form below. We will email your enquiry to the institute and send an acknowledgement to the email address you provide. Read our <a href="privacy.html">Privacy Notice</a> to learn how we handle your information.</p>
 
             <form class="form-grid" id="inquiry-form" data-inquiry-form>
               <div class="form-row">
                 <label>
                   Full name
-                  <input type="text" name="name" placeholder="Your name" autocomplete="name" required />
+                  <input type="text" name="name" placeholder="Your name" autocomplete="name" maxlength="100" required />
                 </label>
                 <label>
                   Email
-                  <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+                  <input type="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required />
                 </label>
               </div>
+
+              <label>
+                Phone number
+                <input type="tel" name="phone" placeholder="+254 700 000 000" autocomplete="tel" inputmode="tel" maxlength="30" required />
+              </label>
 
               <label>
                 Course interest
@@ -119,7 +124,12 @@
 
               <label>
                 Message
-                <textarea name="message" data-whatsapp-message placeholder="Add your question or preferred intake details." required></textarea>
+                <textarea name="message" data-whatsapp-message placeholder="Add your question or preferred intake details." maxlength="2000" required></textarea>
+              </label>
+
+              <label class="consent-checkbox">
+                <input type="checkbox" name="age-confirmation" value="yes" required />
+                <span>I confirm that I am 18 years or older.</span>
               </label>
 
               <label class="consent-checkbox">
@@ -127,16 +137,17 @@
                 <span>I agree to be contacted by Maven Care Lifeline Training Institute about this inquiry.</span>
               </label>
 
-              <button type="submit" class="btn btn-primary">Prepare and copy inquiry</button>
+              <div class="honeypot-field" aria-hidden="true">
+                <label>
+                  Leave this field empty
+                  <input type="text" name="website" tabindex="-1" autocomplete="off" />
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Send inquiry</button>
               <div class="status-message" data-form-status role="status" aria-live="polite" aria-atomic="true">
                 <span data-form-status-text></span>
                 <button class="status-dismiss" type="button" data-status-dismiss aria-label="Dismiss message">×</button>
-              </div>
-              <div data-message-preview-wrap hidden>
-                <label>
-                  Prepared inquiry (not sent)
-                  <textarea data-message-preview readonly></textarea>
-                </label>
               </div>
             </form>
           </div>
@@ -162,6 +173,7 @@
               <li><a href="courses.html">Courses</a></li>
               <li><a href="faq.html">FAQs</a></li>
               <li><a href="admissions.html">Admissions</a></li>
+              <li><a href="privacy.html">Privacy Notice</a></li>
             </ul>
           </div>
           <div>

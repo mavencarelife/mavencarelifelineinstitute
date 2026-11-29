@@ -1,0 +1,16 @@
+{
+  "name": "maven-care-lifeline-institute",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@upstash/ratelimit": "^2.2.1",
+    "@upstash/redis": "^1.41.0",
+    "resend": "^6.39.0"
+  }
+}
