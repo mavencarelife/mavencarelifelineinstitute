@@ -17,6 +17,7 @@ The site introduces the institution, highlights its course catalog, answers comm
 - `.env.example` — Names of the server-side settings required for email delivery
 - `assets/images/` — Images used by the current site
 - `assets/icons/` — SVG icons used by the current site
+- `vercel.json` — enables extension-free page URLs on Vercel
 - `docs/Maven_Care_Website_Build_Brief.md` — Original requirements brief
 - `reference-materials/` — Preserved source assets and snapshots, not loaded by the current site
 
@@ -37,7 +38,7 @@ Edit the `siteConfig` object at the top of `js/script.js`:
 - `socialLinks` — Facebook and TikTok are configured; add other verified profiles here
 - `tagline` — current institute tagline; update if it changes
 
-WhatsApp links currently lead to the course-enquiry form instead of opening a live chat because the WhatsApp-enabled number has not been confirmed.
+The confirmed call and WhatsApp number is +254 183 974 990. WhatsApp inquiry links open a chat with that number.
 
 ## Run locally
 
@@ -55,6 +56,8 @@ npx vercel dev
 ```
 
 Visit http://localhost:3000/. The regular `python -m http.server` preview can still display the static pages, but it does not run the enquiry API.
+
+On Vercel, pages use clean URLs: `/about`, `/courses`, `/admissions`, `/faq`, `/contact`, and `/privacy` (the homepage remains `/`). The `.html` files remain the source files; Vercel serves them at these extension-free paths.
 
 Run the focused server-side tests with:
 
@@ -105,7 +108,7 @@ The endpoint sends a branded notification to the institute and an acknowledgemen
 - [ ] Entry requirements and any course descriptions
 - [ ] Accreditation wording and scope
 - [x] Exact public address
-- [ ] Active phone numbers and WhatsApp line
+- [x] Active phone numbers and WhatsApp line
 - [x] Official email address
 - [x] Facebook and TikTok profile URLs
 - [ ] Any additional social profiles, if applicable
@@ -113,6 +116,7 @@ The endpoint sends a branded notification to the institute and an acknowledgemen
 - [ ] Resend sending domain and API configuration
 - [ ] Upstash production rate-limit configuration
 - [ ] Vercel deployment and website origin
+- [ ] Update both Resend email template footers to replace the superseded phone numbers with +254 183 974 990
 
 ## Notes
 

@@ -3,8 +3,8 @@ const siteConfig = {
   email: 'mavencarelife@gmail.com',
   tagline: 'Empowering Skills. Inspiring Compassion. Transforming Lives.',
   intakeLabel: 'January 2027',
-  whatsappNumber: '',
-  phoneNumbers: [],
+  whatsappNumber: '254183974990',
+  phoneNumbers: ['+254 183 974 990'],
   address: 'Along Busia-Kisumu Road, Tanaka Junction, Opposite Pramukh, Busia County, Kenya',
   socialLinks: {
     facebook: 'https://www.facebook.com/profile.php?id=61596615629328',
@@ -48,9 +48,16 @@ if (navToggle && nav) {
 }
 
 const navLinks = document.querySelectorAll('[data-nav] a');
+const normalizePagePath = (path) => (
+  path
+    .replace(/\/index\.html$/i, '/')
+    .replace(/\.html$/i, '')
+    .replace(/\/+$/, '') || '/'
+);
+const currentPagePath = normalizePagePath(window.location.pathname);
 for (const link of navLinks) {
   const href = link.getAttribute('href');
-  if (href && window.location.pathname.endsWith(href)) {
+  if (href && normalizePagePath(new URL(href, window.location.href).pathname) === currentPagePath) {
     link.classList.add('active');
   }
 }
@@ -89,7 +96,7 @@ function renderFeaturedCourses(selector = '#featured-courses') {
       <div class="meta">
         <span class="meta-item">⏱ ${course.duration}</span>
       </div>
-      <a class="btn btn-primary inquire-link" href="contact.html?course=${encodeURIComponent(course.name)}">Inquire about this course</a>
+      <a class="btn btn-primary inquire-link" href="contact?course=${encodeURIComponent(course.name)}">Inquire about this course</a>
     </article>
   `).join('');
   target.setAttribute('aria-busy', 'false');
@@ -157,7 +164,7 @@ function configureWhatsAppLinks() {
   const elements = document.querySelectorAll('[data-whatsapp-link]');
   for (const el of elements) {
     if (!/^\d{10,15}$/.test(siteConfig.whatsappNumber)) {
-      el.href = 'contact.html#inquiry-form';
+      el.href = 'contact#inquiry-form';
       el.setAttribute('aria-label', 'Contact admissions; WhatsApp details have not been confirmed');
       continue;
     }
@@ -209,8 +216,21 @@ function populateConfigurableContent() {
     siteConfig.phoneNumbers.forEach((phone, index) => {
       if (index > 0) element.append(document.createElement('br'));
       const link = document.createElement('a');
-      link.href = `tel:${phone.replace(/\D/g, '')}`;
-      link.textContent = phone;
+      const countryCode = phone.trim().startsWith('+') ? '+' : '';
+      link.href = `tel:${countryCode}${phone.replace(/\D/g, '')}`;
+      if (element.hasAttribute('data-contact-icon-only')) {
+        link.className = 'contact-icon-link';
+        link.setAttribute('aria-label', `Call ${phone}`);
+        link.title = `Call ${phone}`;
+        const icon = document.createElement('img');
+        icon.src = 'assets/icons/call%20icons.svg';
+        icon.alt = '';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.className = 'contact-icon';
+        link.append(icon);
+      } else {
+        link.textContent = phone;
+      }
       element.append(link);
     });
   }
@@ -223,20 +243,39 @@ function populateConfigurableContent() {
 
     const link = document.createElement('a');
     link.href = `mailto:${siteConfig.email}`;
-    link.className = 'contact-email-link';
     const icon = document.createElement('img');
     icon.src = 'assets/icons/gmail%20icon.svg';
     icon.alt = '';
     icon.setAttribute('aria-hidden', 'true');
     icon.className = 'contact-icon';
-    link.append(icon, document.createTextNode(siteConfig.email));
+    if (element.hasAttribute('data-contact-icon-only')) {
+      link.className = 'contact-icon-link';
+      link.setAttribute('aria-label', `Email ${siteConfig.email}`);
+      link.title = `Email ${siteConfig.email}`;
+      link.append(icon);
+    } else {
+      link.className = 'contact-email-link';
+      link.append(icon, document.createTextNode(siteConfig.email));
+    }
     element.replaceChildren(link);
   }
 
   for (const element of document.querySelectorAll('[data-whatsapp-status]')) {
-    element.textContent = /^\d{10,15}$/.test(siteConfig.whatsappNumber)
-      ? 'The confirmed WhatsApp line is enabled through the Inquire buttons.'
-      : 'The WhatsApp number is awaiting confirmation by the institute.';
+    if (!/^\d{10,15}$/.test(siteConfig.whatsappNumber)) {
+      element.textContent = 'The WhatsApp number is awaiting confirmation by the institute.';
+      continue;
+    }
+
+    const phone = siteConfig.phoneNumbers.find((number) => (
+      number.replace(/\D/g, '') === siteConfig.whatsappNumber
+    )) || `+${siteConfig.whatsappNumber}`;
+    const link = document.createElement('a');
+    link.href = `https://wa.me/${siteConfig.whatsappNumber}`;
+    link.textContent = phone;
+    link.setAttribute('aria-label', `Message ${phone} on WhatsApp`);
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    element.replaceChildren(link);
   }
 
   for (const container of document.querySelectorAll('[data-social-links]')) {
