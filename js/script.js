@@ -13,16 +13,10 @@ const siteConfig = {
   },
   courses: [
     { name: 'Diploma in Counselling Psychology', requirements: 'C-', duration: '5 Terms (2 years)', fee: 'KSh 25,000 per Term' },
-    { name: 'Certificate in Counselling Psychology', requirements: 'D', duration: '6 Terms (1 year)', fee: 'KSh 25,000 per Term' },
-    { name: 'Certificate in Forensic Psychology', requirements: 'KCSE', duration: '3 Terms', fee: 'KSh 20,000 per Term' },
-    { name: 'Certificate in Mediation', requirements: 'KCSE', duration: '40 Hours', fee: 'KSh 25,000' },
-    { name: 'Certificate in Gender & Human Rights', requirements: 'KCSE', duration: '3 Months', fee: 'KSh 10,000' },
-    { name: 'Certificate in Health Support Service', requirements: 'D / KCSE (confirm pathway)', duration: '3 Terms (1 year)', fee: 'KSh 28,000 per Term' },
     { name: 'Caregiver Level 4', requirements: 'CERT', duration: '2 Terms (2 years)', fee: 'KSh 28,000 per Term' },
-    { name: 'Certified Nurse Assistant (CNA)', requirements: 'KCSE or CERT', duration: '4 Months (KCSE) / 6 Months (CERT)', fee: 'KSh 50,000 per Term' },
-    { name: 'Certificate in Housekeeping', requirements: 'KCSE', duration: '2 Months', fee: 'KSh 10,000' },
-    { name: 'Certificate in ICT', requirements: 'D+', duration: '3 Terms', fee: 'KSh 20,000 per Term' },
-    { name: 'Certified TOT', requirements: 'KCSE', duration: '2 Months', fee: 'KSh 25,000' }
+    { name: 'Certificate in Health Support Service', requirements: 'D / KCSE (confirm pathway)', duration: '3 Terms (1 year)', fee: 'KSh 28,000 per Term' },
+    { name: 'Certificate in Mediation', requirements: 'KCSE', duration: '40 Hours', fee: 'KSh 25,000' },
+    { name: 'Certificate in Gender and Human Rights', requirements: 'KCSE', duration: '3 Months', fee: 'KSh 10,000' }
   ]
 };
 
@@ -96,7 +90,7 @@ function renderFeaturedCourses(selector = '#featured-courses') {
       <div class="meta">
         <span class="meta-item">⏱ ${course.duration}</span>
       </div>
-      <a class="btn btn-primary inquire-link" href="contact?course=${encodeURIComponent(course.name)}">Inquire about this course</a>
+      <a class="btn btn-primary inquire-link" href="contact.html?course=${encodeURIComponent(course.name)}">Inquire about this course</a>
     </article>
   `).join('');
   target.setAttribute('aria-busy', 'false');

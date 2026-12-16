@@ -50,11 +50,18 @@ function makeHandler({ payload = validPayload, limit = { available: true, allowe
   })(makeRequest({ body: payload }));
 }
 
-test('accepts each of the 11 listed courses with a valid enquiry', () => {
-  assert.equal(COURSE_NAMES.length, 11);
+test('accepts the five currently offered courses and rejects formerly listed courses', () => {
+  assert.deepEqual(COURSE_NAMES, [
+    'Diploma in Counselling Psychology',
+    'Caregiver Level 4',
+    'Certificate in Health Support Service',
+    'Certificate in Mediation',
+    'Certificate in Gender and Human Rights'
+  ]);
   for (const course of COURSE_NAMES) {
     assert.equal(validateEnquiry({ ...validPayload, course }).valid, true);
   }
+  assert.equal(validateEnquiry({ ...validPayload, course: 'Certificate in Counselling Psychology' }).valid, false);
 });
 
 test('rejects invalid addresses, phone numbers, courses, missing consent, and honeypot submissions', () => {

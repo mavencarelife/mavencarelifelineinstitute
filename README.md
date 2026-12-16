@@ -90,7 +90,7 @@ The endpoint sends a branded notification to the institute and an acknowledgemen
 
 - [x] Public call and WhatsApp number confirmed as +254 183 974 990.
 - Facebook and TikTok URLs have been supplied; add any other official profile URLs as needed.
-- Course fees and titles are transcribed from supplied material and need management review.
+- The five currently offered course titles were confirmed by the institute. Course fees, durations, and entry requirements still need management review.
 - Mission and vision use the wording supplied on the institute poster.
 - The About-page overview is adapted from supplied material; review it with management if it needs further refinement.
 - Confirm the January 2027 intake details; no deadlines, application steps, or entry requirements are invented.
@@ -104,7 +104,8 @@ The endpoint sends a branded notification to the institute and an acknowledgemen
 
 - [x] Official institute name and capitalization
 - [ ] January 2027 intake date and application details
-- [ ] Course titles, durations, and fee units
+- [x] Current course titles
+- [ ] Course durations, fees, and entry requirements
 - [ ] Entry requirements and any course descriptions
 - [ ] Accreditation wording and scope
 - [x] Exact public address
