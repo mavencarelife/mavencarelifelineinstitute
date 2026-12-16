@@ -12,11 +12,11 @@ const siteConfig = {
     tiktok: 'https://www.tiktok.com/@mavencarelifeline?is_from_webapp=1&sender_device=pc'
   },
   courses: [
-    { name: 'Diploma in Counselling Psychology', requirements: 'C-', duration: '5 Terms (2 years)', fee: 'KSh 25,000 per Term' },
-    { name: 'Caregiver Level 4', requirements: 'CERT', duration: '2 Terms (2 years)', fee: 'KSh 28,000 per Term' },
-    { name: 'Certificate in Health Support Service', requirements: 'D / KCSE (confirm pathway)', duration: '3 Terms (1 year)', fee: 'KSh 28,000 per Term' },
-    { name: 'Certificate in Mediation', requirements: 'KCSE', duration: '40 Hours', fee: 'KSh 25,000' },
-    { name: 'Certificate in Gender and Human Rights', requirements: 'KCSE', duration: '3 Months', fee: 'KSh 10,000' }
+    { name: 'Diploma in Counselling Psychology', requirements: 'C-', duration: '5 Terms (2 years)', fee: 'KSh 60,000 (3-term schedule)' },
+    { name: 'Caregiver Level 4', requirements: 'CERT', duration: '6 months', fee: 'KSh 40,000 (2 instalments)' },
+    { name: 'Certificate in Health Support Service', requirements: 'D / KCSE (confirm pathway)', duration: '3 Terms (1 year)', fee: 'KSh 60,000 (3-term schedule)' },
+    { name: 'Certificate in Mediation', requirements: 'KCSE', duration: '40 Hours', fee: 'Fee schedule to be published' },
+    { name: 'Certificate in Gender and Human Rights', requirements: 'KCSE', duration: '3 Months', fee: 'Fee schedule to be published' }
   ]
 };
 

@@ -90,7 +90,7 @@ The endpoint sends a branded notification to the institute and an acknowledgemen
 
 - [x] Public call and WhatsApp number confirmed as +254 183 974 990.
 - Facebook and TikTok URLs have been supplied; add any other official profile URLs as needed.
-- The five currently offered course titles were confirmed by the institute. Course fees, durations, and entry requirements still need management review.
+- The five currently offered course titles were confirmed by the institute. January 2027 fee schedules were supplied for Counselling Psychology and Health Support Service (three-term schedule) and Caregiver Level 4 (two instalments, six months). Schedules for Mediation and Gender and Human Rights are still pending; durations and entry requirements also need management review.
 - Mission and vision use the wording supplied on the institute poster.
 - The About-page overview is adapted from supplied material; review it with management if it needs further refinement.
 - Confirm the January 2027 intake details; no deadlines, application steps, or entry requirements are invented.
@@ -105,8 +105,10 @@ The endpoint sends a branded notification to the institute and an acknowledgemen
 - [x] Official institute name and capitalization
 - [ ] January 2027 intake date and application details
 - [x] Current course titles
-- [ ] Course durations, fees, and entry requirements
+- [ ] Fees for Certificate in Mediation and Certificate in Gender and Human Rights
+- [ ] Confirm course durations and entry requirements
 - [ ] Entry requirements and any course descriptions
+- [ ] Approve the institutional structure summary before publishing it on the About page; its draft notice is currently hidden.
 - [ ] Accreditation wording and scope
 - [x] Exact public address
 - [x] Active phone numbers and WhatsApp line
